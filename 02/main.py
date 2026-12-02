@@ -9,13 +9,9 @@ def dist(steps: list[int]) -> int:
     pos = 0
     dist = 0
     for next in steps:
-        if next > pos:
-            dist += next - pos
-        else:
-            dist += 6 - pos + next
+        dist += 6 if next == pos else (next - pos) % 6
         pos = next
     return dist
-
 
 print(dist(steps))
 
