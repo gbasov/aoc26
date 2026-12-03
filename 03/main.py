@@ -1,6 +1,6 @@
 from sys import argv
 
-lines:list[list[int]] = []
+lines:list[list[int]]
 
 with open(argv[1]) as file:
     lines = [
@@ -8,19 +8,28 @@ with open(argv[1]) as file:
         for line in file
     ]
 
-# j, i1, i2
-pairs:set[tuple[int, int, int]] = set()
+trees:set[tuple[int,int]] = set()
 
 for j, line in enumerate(lines):
-    for i, tree in enumerate(line):
-        for tree1 in line[i + 1:]:
-            pairs.add((j, tree, tree1))
+    for i in line:
+        trees.add((j, i))
 
-squares = 0
+squares = h_squares = 0
 
-for (j, i1, i2) in pairs:
-    w = i2 - i1
-    if (j + w, i1, i2) in pairs:
-        squares += 1
+for j1, line1 in enumerate(lines):
+    for i1 in line1: # top
+        for dj, line2 in enumerate(lines[j1:]): 
+            j2 = j1 + dj
+            for i2 in line2: # right
+                if (di := i2 - i1) <= 0:
+                    continue
+                if (j2 + di, i2 - dj) not in trees: # bottom
+                    continue
+                if (j1 + di, i1 - dj) not in trees: # left
+                    continue
 
-print(squares)
+                squares += 1
+                if dj == 0:
+                    h_squares += 1
+
+print(h_squares, squares)
