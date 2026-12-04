@@ -5,31 +5,29 @@ start = perf_counter()
 
 lines = [list(line.strip()) for line in fileinput.input()]
 
-def match(chunk: list[str], pattern: list[str]) -> tuple[bool, list[str]]:
-    for i, c in enumerate(chunk):
-        if c == '?':
-            continue
-        elif pattern[i] == '?':
-            pattern[i] = c
-        elif c != pattern[i]:
-            return (False, pattern)
-    
-    return (True, pattern)
-
 def min_pattern(line: list[str]) -> int:
     for pattern_len in range(1, len(line)):
-        pattern = line[:pattern_len]
-        matching = True
+        pattern_matching = True
+        for i in range(pattern_len):
+            pattern_symbol = '?'
+            symbol_matching = True
+            for j in range(i, len(line), pattern_len):
+                line_symbol = line[j]
+                if line_symbol == '?':
+                    continue
+                elif pattern_symbol == '?':
+                    pattern_symbol = line_symbol
+                elif pattern_symbol != line_symbol:
+                    symbol_matching = False
+                    break
 
-        for off in range(pattern_len, len(line), pattern_len):
-            chunk = line[off:off + pattern_len]
-            matching, pattern = match(chunk, pattern)
-            if not matching:
+            if not symbol_matching:
+                pattern_matching = False
                 break
 
-        if matching:
+        if pattern_matching:
             return pattern_len
-            
+
     return len(line)
 
 total = sum([min_pattern(line) for line in lines])
