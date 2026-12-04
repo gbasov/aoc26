@@ -1,12 +1,11 @@
 from collections import defaultdict
 from operator import itemgetter
-from sys import argv
+import fileinput
 
-with open(argv[1]) as file:
-    input = [int(line) for line in file]
+nums = [int(line) for line in fileinput.input()]
 
 counts: dict[int, int] = defaultdict(int)
-for n in input:
+for n in nums:
     counts[n] += 1
 
 top3 = low3 = 1

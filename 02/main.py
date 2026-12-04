@@ -1,9 +1,8 @@
-from sys import argv
+import fileinput
 
 points = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v' : 5}
 
-with open(argv[1]) as file:
-    steps = [points[c] for c in file.readline().strip()]
+steps = [points[c] for c in fileinput.input().readline().strip()]
 
 def dist(steps: list[int]) -> int:
     pos = 0
