@@ -1,4 +1,7 @@
 import fileinput
+from time import perf_counter
+
+start = perf_counter()
 
 lines:list[list[int]] = [
     [i for i, c in enumerate(line) if c == '#']
@@ -30,3 +33,6 @@ for j1, line1 in enumerate(lines):
                     h_squares += 1
 
 print(h_squares, squares)
+
+exec_time = (perf_counter() - start) * 1000
+print(f"{exec_time:.1f}ms")

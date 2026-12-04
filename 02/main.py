@@ -1,4 +1,7 @@
 import fileinput
+from time import perf_counter
+
+start = perf_counter()
 
 points = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v' : 5}
 
@@ -18,3 +21,6 @@ order = [0,5,4,3,2,1]
 steps.sort(key=lambda p: order.index(p))
 
 print(dist(steps))
+
+exec_time = (perf_counter() - start) * 1000
+print(f"{exec_time:.1f}ms")
