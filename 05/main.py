@@ -11,19 +11,17 @@ for btn in btns:
         case 'oct':
             op = btn, lambda buf: int(format(buf, 'o'))
         case 'bksp':
-            op = btn, lambda buf: int(''.join(list(str(buf))[:-1]) or 0)
+            op = btn, lambda buf: buf // 10
         case _:
             match list(btn):
                 case ['*', n]:
-                    op = btn, lambda buf, n = n: buf * int(n)
+                    op = btn, lambda buf, n=int(n): buf * n
                 case ['/', n]:
-                    op = btn, lambda buf, n = n: buf // int(n)
+                    op = btn, lambda buf, n=int(n): buf // n
                 case [a, '-', '>', b]:
-                    op = btn, lambda buf, a = a, b = b: int(
-                        ''.join([(b if c == a else c) for c in str(buf)])
-                    )
+                    op = btn, lambda buf, a=a, b=b: int(str(buf).replace(a, b))
                 case _:
-                    op = btn, lambda buf, n = btn: int(str(buf) + str(n))
+                    op = btn, lambda buf, n=int(btn): buf * 10 + n
     ops.append(op)
 
 nums = {0}
@@ -32,10 +30,10 @@ stack = [(0, 0)]
 while stack:
     buf, step = stack.pop()
     step += 1
-    for op in ops:
-        new_buf = op[1](buf)
+    for _, op in ops:
+        new_buf = op(buf)
         nums.add(new_buf)
-        if step < 3:
+        if step < max_presses:
             stack.append((new_buf, step))
 
 print(sum(nums))
@@ -45,8 +43,8 @@ max_num = 10_000
 stack = [0]
 while stack:
     buf = stack.pop()
-    for op in ops:
-        new_buf = op[1](buf)
+    for _, op in ops:
+        new_buf = op(buf)
         if new_buf < max_num and new_buf not in nums:
             nums.add(new_buf)
             stack.append(new_buf)
